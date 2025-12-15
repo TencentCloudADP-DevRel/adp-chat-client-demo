@@ -1,15 +1,15 @@
 :root,
 :root[theme-mode='light'] {
-  --td-brand-color-1: #f2f2ff;
-  --td-brand-color-2: #dce1ff;
-  --td-brand-color-3: #b9c6ff;
-  --td-brand-color-4: #94a9ff;
-  --td-brand-color-5: #6c8bff;
-  --td-brand-color-6: #4a70ff;
-  --td-brand-color-7: #224fdf;
-  --td-brand-color-8: #0034bf;
-  --td-brand-color-9: #00238b;
-  --td-brand-color-10: #001560;
+  --td-brand-color-1: #fff1f0;
+  --td-brand-color-2: #ffd4d3;
+  --td-brand-color-3: #ffb3b1;
+  --td-brand-color-4: #ff8f8c;
+  --td-brand-color-5: #ff6b66;
+  --td-brand-color-6: #f5222d;
+  --td-brand-color-7: #cf1322;
+  --td-brand-color-8: #a8071a;
+  --td-brand-color-9: #820014;
+  --td-brand-color-10: #5c0011;
   --td-brand-color-light: var(--td-brand-color-1);
   --td-brand-color-focus: var(--td-brand-color-2);
   --td-brand-color-disabled: var(--td-brand-color-3);
@@ -142,16 +142,16 @@
 }
 
 :root[theme-mode='dark'] {
-  --td-brand-color-1: #1a1f31;
-  --td-brand-color-2: #002782;
-  --td-brand-color-3: #003baf;
-  --td-brand-color-4: #2c55c8;
-  --td-brand-color-5: #4b70e4;
-  --td-brand-color-6: #668aff;
-  --td-brand-color-7: #90aaff;
-  --td-brand-color-8: #b8c7ff;
-  --td-brand-color-9: #dae1ff;
-  --td-brand-color-10: #f2f3ff;
+  --td-brand-color-1: #2a1215;
+  --td-brand-color-2: #5c0011;
+  --td-brand-color-3: #820014;
+  --td-brand-color-4: #a8071a;
+  --td-brand-color-5: #cf1322;
+  --td-brand-color-6: #f5222d;
+  --td-brand-color-7: #ff4d4f;
+  --td-brand-color-8: #ff7875;
+  --td-brand-color-9: #ffa39e;
+  --td-brand-color-10: #ffccc7;
   --td-brand-color-light: var(--td-brand-color-1);
   --td-brand-color-light-hover: var(--td-brand-color-2);
   --td-brand-color-focus: var(--td-brand-color-2);

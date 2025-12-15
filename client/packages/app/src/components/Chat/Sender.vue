@@ -343,6 +343,7 @@ defineExpose({
 }
 .send-icon.success{
     padding: 0;
+    color: var(--td-brand-color);
 }
 .send-icon.stop{
     padding: 0;

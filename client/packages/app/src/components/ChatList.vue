@@ -7,6 +7,7 @@ import { computed } from 'vue';
 import moment from 'moment';
 import { useI18n } from 'vue-i18n';
 import { useChatStore } from '@/stores/chat';
+import { MARKET_APP_ID } from '@/stores/apps';
 
 import { useRouter } from 'vue-router';
 import type { ChatConversation } from '@/model/chat'
@@ -65,7 +66,12 @@ const conversationsHistoryList = computed<ConversationHistoryItem[]>(() => {
  */
 const handleClick = (detail: ChatConversation) => {
     chatStore.setCurrentConversation(detail);
-    router.push({ name: 'Home', query: { conversationId: detail.Id } });
+    // 根据 ApplicationId 决定跳转路由
+    if (detail.ApplicationId === MARKET_APP_ID) {
+        router.push({ name: 'Market', query: { conversationId: detail.Id } });
+    } else {
+        router.push({ name: 'Home', query: { conversationId: detail.Id } });
+    }
 };
 </script>
 

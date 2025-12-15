@@ -1,0 +1,129 @@
+npx concurrently "make run_client" "make run_server" --names ui,server --prefix-colors blue,green --kill-others
+[server] source server/.venv/bin/activate; set -a && source server/.env && set +a; cd server; sanic main:create_app --factory --reload --reload-dir=./ -H 0.0.0.0 -p $SERVER_HTTP_PORT
+[ui] set -a && source server/.env && set +a; cd client; npm run dev
+[ui] 
+[ui] > dev
+[ui] > cd packages/app && npm run dev
+[ui] 
+[ui] 
+[ui] > tod-demo@0.0.0 dev
+[ui] > vite
+[ui] 
+[server] 2025-12-11 10:10:55,451 - INFO - loading vendor class: openai_compatible
+[server] 2025-12-11 10:10:55,451 - INFO -   registered vendor: OpenAICompatible
+[server] 2025-12-11 10:10:55,451 - INFO -   registered vendor: OpenAI
+[server] 2025-12-11 10:10:55,451 - INFO -   registered vendor: Ollama
+[server] 2025-12-11 10:10:55,535 - INFO - loading vendor class: tcadp
+[server] 2025-12-11 10:10:55,535 - INFO -   registered vendor: Tencent
+[server] 2025-12-11 10:10:55,535 - INFO - vendors: {'OpenAICompatible': <class 'vendor.openai_compatible.openai_compatible.OpenAICompatible'>, 'OpenAI': <class 'vendor.openai_compatible.openai_compatible.OpenAI'>, 'Ollama': <class 'vendor.openai_compatible.openai_compatible.Ollama'>, 'Tencent': <class 'vendor.tcadp.tcadp.TCADP'>}
+[server] 2025-12-11 10:10:55,535 - INFO - apps: {'1979154564259682304': <vendor.tcadp.tcadp.TCADP object at 0x102c0d5e0>}
+[server] 2025-12-11 10:10:55,583 - INFO - Finished create_app (209.73 ms)
+[server] Main  2025-12-11 10:10:55 +0000 INFO: Sanic v25.3.0
+[server] Main  2025-12-11 10:10:55 +0000 INFO: Goin' Fast @ http://0.0.0.0:8000
+[server] Main  2025-12-11 10:10:55 +0000 INFO: app: app_factory
+[server] Main  2025-12-11 10:10:55 +0000 INFO: mode: production, single worker
+[server] Main  2025-12-11 10:10:55 +0000 INFO: server: sanic, HTTP/1.1
+[server] Main  2025-12-11 10:10:55 +0000 INFO: python: 3.12.11
+[server] Main  2025-12-11 10:10:55 +0000 INFO: platform: macOS-15.5-arm64-arm-64bit
+[server] Main  2025-12-11 10:10:55 +0000 INFO: auto-reload: enabled, /Users/pro/Desktop/miscellaneous/adp-chat-client-demo/server
+[server] Main  2025-12-11 10:10:55 +0000 INFO: packages: sanic-routing==23.12.0, sanic-ext==24.12.0
+[server] 2025-12-11 10:10:55,628 - INFO - Sanic v25.3.0
+[server] 2025-12-11 10:10:55,628 - INFO - Goin' Fast @ http://0.0.0.0:8000
+[server] 2025-12-11 10:10:55,628 - INFO - app: app_factory
+[server] 2025-12-11 10:10:55,628 - INFO - mode: production, single worker
+[server] 2025-12-11 10:10:55,628 - INFO - server: sanic, HTTP/1.1
+[server] 2025-12-11 10:10:55,628 - INFO - python: 3.12.11
+[server] 2025-12-11 10:10:55,628 - INFO - platform: macOS-15.5-arm64-arm-64bit
+[server] 2025-12-11 10:10:55,628 - INFO - auto-reload: enabled, /Users/pro/Desktop/miscellaneous/adp-chat-client-demo/server
+[server] 2025-12-11 10:10:55,628 - INFO - packages: sanic-routing==23.12.0, sanic-ext==24.12.0
+[server] Main  2025-12-11 10:10:55 +0000 ERROR: Experienced exception while trying to serve
+[server] Traceback (most recent call last):
+[server]   File "/Users/pro/Desktop/miscellaneous/adp-chat-client-demo/server/.venv/lib/python3.12/site-packages/sanic/server/socket.py", line 114, in configure_socket
+[server]     sock = bind_socket(
+[server]            ^^^^^^^^^^^^
+[server]   File "/Users/pro/Desktop/miscellaneous/adp-chat-client-demo/server/.venv/lib/python3.12/site-packages/sanic/server/socket.py", line 33, in bind_socket
+[server]     sock.bind(location)
+[server] OSError: [Errno 48] Address already in use
+[server] 
+[server] During handling of the above exception, another exception occurred:
+[server] 
+[server] Traceback (most recent call last):
+[server]   File "/Users/pro/Desktop/miscellaneous/adp-chat-client-demo/server/.venv/lib/python3.12/site-packages/sanic/mixins/startup.py", line 1043, in serve
+[server]     configure_socket(server_info.settings)
+[server]   File "/Users/pro/Desktop/miscellaneous/adp-chat-client-demo/server/.venv/lib/python3.12/site-packages/sanic/server/socket.py", line 129, in configure_socket
+[server]     raise error
+[server] sanic.exceptions.ServerError: Sanic server could not start: [Errno 48] Address already in use.
+[server] 
+[server] This may have happened if you are running Sanic in the global scope and not inside of a `if __name__ == "__main__"` block.
+[server] 
+[server] See more information: https://sanic.dev/en/guide/deployment/manager.html#how-sanic-server-starts-processes
+[server] 
+[server] 2025-12-11 10:10:55,734 - ERROR - Experienced exception while trying to serve
+[server] Traceback (most recent call last):
+[server]   File "/Users/pro/Desktop/miscellaneous/adp-chat-client-demo/server/.venv/lib/python3.12/site-packages/sanic/server/socket.py", line 114, in configure_socket
+[server]     sock = bind_socket(
+[server]            ^^^^^^^^^^^^
+[server]   File "/Users/pro/Desktop/miscellaneous/adp-chat-client-demo/server/.venv/lib/python3.12/site-packages/sanic/server/socket.py", line 33, in bind_socket
+[server]     sock.bind(location)
+[server] OSError: [Errno 48] Address already in use
+[server] 
+[server] During handling of the above exception, another exception occurred:
+[server] 
+[server] Traceback (most recent call last):
+[server]   File "/Users/pro/Desktop/miscellaneous/adp-chat-client-demo/server/.venv/lib/python3.12/site-packages/sanic/mixins/startup.py", line 1043, in serve
+[server]     configure_socket(server_info.settings)
+[server]   File "/Users/pro/Desktop/miscellaneous/adp-chat-client-demo/server/.venv/lib/python3.12/site-packages/sanic/server/socket.py", line 129, in configure_socket
+[server]     raise error
+[server] sanic.exceptions.ServerError: Sanic server could not start: [Errno 48] Address already in use.
+[server] 
+[server] This may have happened if you are running Sanic in the global scope and not inside of a `if __name__ == "__main__"` block.
+[server] 
+[server] See more information: https://sanic.dev/en/guide/deployment/manager.html#how-sanic-server-starts-processes
+[server] 
+[server] 2025-12-11 10:10:55,735 - INFO - Server Stopped
+[server] Main  2025-12-11 10:10:55 +0000 INFO: Server Stopped
+[server] Traceback (most recent call last):
+[server]   File "/Users/pro/Desktop/miscellaneous/adp-chat-client-demo/server/.venv/lib/python3.12/site-packages/sanic/server/socket.py", line 114, in configure_socket
+[server]     sock = bind_socket(
+[server]            ^^^^^^^^^^^^
+[server]   File "/Users/pro/Desktop/miscellaneous/adp-chat-client-demo/server/.venv/lib/python3.12/site-packages/sanic/server/socket.py", line 33, in bind_socket
+[server]     sock.bind(location)
+[server] OSError: [Errno 48] Address already in use
+[server] 
+[server] During handling of the above exception, another exception occurred:
+[server] 
+[server] Traceback (most recent call last):
+[server]   File "/Users/pro/Desktop/miscellaneous/adp-chat-client-demo/server/.venv/lib/python3.12/site-packages/sanic/mixins/startup.py", line 1043, in serve
+[server]     configure_socket(server_info.settings)
+[server]   File "/Users/pro/Desktop/miscellaneous/adp-chat-client-demo/server/.venv/lib/python3.12/site-packages/sanic/server/socket.py", line 129, in configure_socket
+[server]     raise error
+[server] sanic.exceptions.ServerError: Sanic server could not start: [Errno 48] Address already in use.
+[server] 
+[server] This may have happened if you are running Sanic in the global scope and not inside of a `if __name__ == "__main__"` block.
+[server] 
+[server] See more information: https://sanic.dev/en/guide/deployment/manager.html#how-sanic-server-starts-processes
+[server] 
+[server] 
+[server] During handling of the above exception, another exception occurred:
+[server] 
+[server] Traceback (most recent call last):
+[server]   File "/Users/pro/Desktop/miscellaneous/adp-chat-client-demo/server/.venv/bin/sanic", line 10, in <module>
+[server]     sys.exit(main())
+[server]              ^^^^^^
+[server]   File "/Users/pro/Desktop/miscellaneous/adp-chat-client-demo/server/.venv/lib/python3.12/site-packages/sanic/__main__.py", line 12, in main
+[server]     cli.run(args)
+[server]   File "/Users/pro/Desktop/miscellaneous/adp-chat-client-demo/server/.venv/lib/python3.12/site-packages/sanic/cli/app.py", line 142, in run
+[server]     serve(app)
+[server]   File "/Users/pro/Desktop/miscellaneous/adp-chat-client-demo/server/.venv/lib/python3.12/site-packages/sanic/mixins/startup.py", line 1172, in serve
+[server]     while cls._get_process_states(worker_state):
+[server]           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[server]   File "/Users/pro/Desktop/miscellaneous/adp-chat-client-demo/server/.venv/lib/python3.12/site-packages/sanic/mixins/startup.py", line 1195, in _get_process_states
+[server]     (state := s.get("state"))
+[server]               ^^^^^
+[server] AttributeError: 'str' object has no attribute 'get'
+[server] make[1]: *** [run_server] Error 1
+[server] make run_server exited with code 2
+--> Sending SIGTERM to other processes..
+[ui] make[1]: *** [run_client] Terminated: 15
+[ui] make run_client exited with code SIGTERM
+make: *** [dev] Error 1

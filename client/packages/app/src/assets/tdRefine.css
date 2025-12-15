@@ -1,15 +1,16 @@
 /* stylelint-disable */
 .t-drawer__header {
   border-bottom: none !important;
+  background: #FFF7FC !important;
 }
 
 .t-drawer__footer {
   border-top: none !important;
-  background: var(--td-bg-color-secondarycontainer) !important;
+  background: #FFF7FC !important;
 }
 
 .t-drawer__content-wrapper {
-  background: var(--td-bg-color-secondarycontainer) !important;
+  background: #FFF7FC !important;
 }
 
 .t-divider--horizontal {

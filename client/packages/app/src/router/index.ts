@@ -15,6 +15,16 @@ const router = createRouter({
       component: () => import('@/pages/Home.vue'),
     },
     {
+      path: '/market',
+      name: 'Market',
+      component: () => import('@/pages/Market.vue'),
+    },
+    {
+      path: '/stock',
+      name: 'Stock',
+      component: () => import('@/pages/Stock.vue'),
+    },
+    {
       path: '/login',
       name: 'login',
       component: () => import('@/pages/Login.vue'),

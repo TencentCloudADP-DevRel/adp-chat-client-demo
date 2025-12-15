@@ -4,6 +4,22 @@ import { handleLoadApplication } from '@/service/application';
 import type { Application } from '@/model/application'
 
 /**
+ * 盯盘应用 ID（内置虚拟应用）
+ */
+export const MARKET_APP_ID = 'market-watch-app'
+
+/**
+ * 内置的盯盘应用配置
+ */
+export const MARKET_APP: Application = {
+  ApplicationId: MARKET_APP_ID,
+  Name: '盯盘',
+  Avatar: '',
+  Greeting: '您好！我是盯盘助手，可以帮您分析股票行情、查看实时数据、提供投资建议。',
+  OpeningQuestions: ['今日大盘走势如何？', '推荐几只热门股票', '如何分析K线图？']
+}
+
+/**
  * 定义应用商店，管理应用相关状态
  * 使用Pinia的defineStore创建响应式状态管理
  * @property {Application[]} applications - 存储所有应用选项列表

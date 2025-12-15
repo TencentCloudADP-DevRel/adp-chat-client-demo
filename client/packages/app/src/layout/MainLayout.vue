@@ -2,7 +2,6 @@
 import Chat from '@/components/Chat/Index.vue';
 import SidebarToggle from '@/components/SidebarToggle.vue';
 import AIWarning from '@/components/AIWarning.vue';
-import CreateConversation from '@/components/CreateConversation.vue';
 import { useUiStore } from '@/stores/ui';
 import { useAppsStore } from '@/stores/apps'
 import { useChatStore } from '@/stores/chat'
@@ -26,10 +25,6 @@ const chatStore = useChatStore();
                     loading: ''
                 }" class="header-app__avatar" shape="round" :image="chatStore.currentApplicationAvatar || appsStore.currentApplicationAvatar" :size="uiStore.isMobile ? 'var(--td-line-height-headline-small)' : 'large'"></t-avatar>
                 <span class="header-app__title">{{ chatStore.currentApplicationName || appsStore.currentApplicationName}}</span>
-
-            </div>
-            <div class="header-app-settings">
-                <CreateConversation />
             </div>
         </t-header>
         <t-content class="layout-content">
@@ -53,12 +48,6 @@ const chatStore = useChatStore();
     flex-shrink: 0;
     display: flex;
     padding: var(--td-pop-padding-xl) var(--td-comp-paddingLR-xl);
-    justify-content: space-between;
-}
-
-.layout-header .header-app-settings svg {
-    cursor: pointer;
-    margin-left: var(--td-comp-margin-s);
 }
 
 .layout-header .header-app__avatar{

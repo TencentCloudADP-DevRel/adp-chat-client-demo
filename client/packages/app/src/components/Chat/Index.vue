@@ -98,6 +98,16 @@ import { fetchSSE } from '@/model/sseRequest-reasoning'
 import { mergeRecord } from '@/utils/util'
 import { useUiStore } from '@/stores/ui'
 
+/**
+ * Chat 组件属性
+ */
+const props = withDefaults(defineProps<{
+  /** 创建新对话后跳转的路由名称 */
+  routeName?: string
+}>(), {
+  routeName: 'Home'
+})
+
 // 模型数据
 import { modelOptions, defaultModel } from '@/model/models'
 import type { Record } from '@/model/chat'
@@ -534,7 +544,7 @@ const handleSendData = async (queryVal: string) => {
                     if (result.data.IsNewConversation) {
                         currentChatingConversationId.value = result.data.Id;
                         chatStore.setCurrentConversation(result.data)
-                        router.push({ name: 'Home', query: { conversationId: result.data.Id } })
+                        router.push({ name: props.routeName, query: { conversationId: result.data.Id } })
                     }
                 } else {
                     let record: Record = result.data;
